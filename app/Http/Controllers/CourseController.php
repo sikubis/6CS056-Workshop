@@ -17,6 +17,23 @@ class CourseController extends Controller
         return view('course.list', compact('courses'));
     }
 
+    public function search(Request $request)
+    {
+        $search = $request->query('search');
+
+        $query = $request->user()->role === 'admin'
+            ? Course::query()
+            : $request->user()->courses()->getQuery();
+
+        if (!empty($search)) {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $courses = $query->latest()->get();
+
+        return response()->json($courses);
+    }
+
     public function create()
     {
         return view('course.create');
@@ -26,18 +43,14 @@ class CourseController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-            'duration' => ['required', 'integer', 'min:1'],
+            'duration' => ['required', 'string', 'max:255'],
             'fee' => ['required', 'numeric', 'min:0'],
-            'difficulty' => ['required', 'string'],
-            'is_active' => ['sometimes', 'boolean'],
+            'difficulty' => ['required', 'string', 'max:255'],
         ]);
-
-        $validated['is_active'] = $request->has('is_active');
 
         $request->user()->courses()->create($validated);
 
-        return redirect()->route('courses.index')->with('success', 'Course created successfully.');
+        return redirect()->route('courses.index');
     }
 
     public function show(Course $course)
@@ -60,18 +73,14 @@ class CourseController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-            'duration' => ['required', 'integer', 'min:1'],
+            'duration' => ['required', 'string', 'max:255'],
             'fee' => ['required', 'numeric', 'min:0'],
-            'difficulty' => ['required', 'string'],
-            'is_active' => ['sometimes', 'boolean'],
+            'difficulty' => ['required', 'string', 'max:255'],
         ]);
-
-        $validated['is_active'] = $request->has('is_active');
 
         $course->update($validated);
 
-        return redirect()->route('courses.index')->with('success', 'Course updated successfully.');
+        return redirect()->route('courses.index');
     }
 
     public function destroy(Course $course)
@@ -80,6 +89,6 @@ class CourseController extends Controller
 
         $course->delete();
 
-        return redirect()->route('courses.index')->with('success', 'Course deleted successfully.');
+        return redirect()->route('courses.index');
     }
 }
