@@ -1,10 +1,10 @@
-<x-layouts.app>
-    <div class="max-w-md mx-auto mt-10 bg-white p-6 rounded shadow">
-        <h1 class="text-2xl font-bold mb-6">Login</h1>
+<x-layouts.app title="Login">
+    <div class="mx-auto my-auto w-full max-w-md rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+        <h1 class="mb-6 text-2xl font-bold tracking-tight text-gray-900">Login</h1>
 
         @if ($errors->any())
-            <div class="mb-4 p-3 bg-red-100 text-red-700 rounded">
-                <ul class="list-disc list-inside text-sm">
+            <div role="alert" class="mb-5 rounded-md border border-red-200 bg-red-50 p-3 text-red-700">
+                <ul class="space-y-1 text-sm wrap-anywhere">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -16,24 +16,24 @@
             @csrf
 
             <div class="mb-4">
-                <label for="email" class="block text-sm font-medium mb-1">Email</label>
-                <input type="email" name="email" id="email" value="{{ old('email') }}" required
-                    class="w-full border rounded px-3 py-2">
+                <label for="email" class="mb-1.5 block text-sm font-medium text-gray-800">Email</label>
+                <input type="email" name="email" id="email" autocomplete="username" value="{{ old('email') }}" required
+                    class="block min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none">
             </div>
 
             <div class="mb-6">
-                <label for="password" class="block text-sm font-medium mb-1">Password</label>
-                <input type="password" name="password" id="password" required
-                    class="w-full border rounded px-3 py-2">
+                <label for="password" class="mb-1.5 block text-sm font-medium text-gray-800">Password</label>
+                <input type="password" name="password" id="password" autocomplete="current-password" required
+                    class="block min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none">
             </div>
 
-            <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+            <button type="submit" class="w-full inline-flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-blue-600 text-white hover:bg-blue-700 focus-visible:outline-blue-600">
                 Login
             </button>
         </form>
 
-        <p class="mt-4 text-sm text-center">
-            Don't have an account? <a href="{{ route('register') }}" class="text-blue-600 underline">Register</a>
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Don't have an account? <a href="{{ route('register') }}" class="rounded font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Register</a>
         </p>
     </div>
 </x-layouts.app>

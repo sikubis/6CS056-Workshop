@@ -33,6 +33,7 @@ class StudentController extends Controller
         $page = min($page, $lastPage);
 
         $students = $query->latest()
+            ->orderByDesc('id')
             ->skip(($page - 1) * $perPage)
             ->take($perPage)
             ->get();
@@ -46,7 +47,7 @@ class StudentController extends Controller
 
     public function create()
     {
-        return view('students.create');
+        return view('student.create');
     }
 
     public function store(Request $request)
@@ -55,6 +56,8 @@ class StudentController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:students'],
             'phone' => ['required', 'string', 'max:255'],
+            'address' => ['nullable', 'string'],
+            'date_of_birth' => ['nullable', 'date_format:Y-m-d'],
         ]);
 
         Student::create($validated);
@@ -64,12 +67,12 @@ class StudentController extends Controller
 
     public function show(Student $student)
     {
-        return view('students.show', compact('student'));
+        return view('student.detail', compact('student'));
     }
 
     public function edit(Student $student)
     {
-        return view('students.edit', compact('student'));
+        return view('student.edit', compact('student'));
     }
 
     public function update(Request $request, Student $student)
@@ -78,6 +81,8 @@ class StudentController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:students,email,' . $student->id],
             'phone' => ['required', 'string', 'max:255'],
+            'address' => ['nullable', 'string'],
+            'date_of_birth' => ['nullable', 'date_format:Y-m-d'],
         ]);
 
         $student->update($validated);

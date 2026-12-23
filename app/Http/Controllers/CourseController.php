@@ -46,6 +46,8 @@ class CourseController extends Controller
             'duration' => ['required', 'string', 'max:255'],
             'fee' => ['required', 'numeric', 'min:0'],
             'difficulty' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
         ]);
 
         $request->user()->courses()->create($validated);
@@ -76,6 +78,8 @@ class CourseController extends Controller
             'duration' => ['required', 'string', 'max:255'],
             'fee' => ['required', 'numeric', 'min:0'],
             'difficulty' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'is_active' => ['sometimes', 'boolean'],
         ]);
 
         $course->update($validated);
